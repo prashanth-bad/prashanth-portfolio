@@ -42,6 +42,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Contact Form Email Delivery (Resend)
+
+The `/api/contact` route delivers visitor enquiries to `gprasanth785@gmail.com` via the Resend REST API with `reply_to` set to the visitor's email address, client + server validation, honeypot spam protection, and IP rate limiting. It runs independently of the local Bionic AI service.
+
+Required server-side environment variables:
+- `RESEND_API_KEY` — Resend API key from your Resend dashboard
+- `CONTACT_TO_EMAIL` — Destination inbox (`gprasanth785@gmail.com`)
+- `CONTACT_FROM_EMAIL` — Verified sender address in your Resend account (for example, `Portfolio <contact@yourdomain.com>`)
+
+> **Sender Domain Verification:** For reliable delivery to any recipient in production, add and verify your sending domain (DNS SPF/DKIM records) in the Resend dashboard and set `CONTACT_FROM_EMAIL` to an address on that verified domain. Without a verified domain, Resend restricts testing to its sandbox sender (`onboarding@resend.dev`) and only delivers to the email registered on your Resend account.
+
 ## Production Build & Checks
 
 ```bash
